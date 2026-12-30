@@ -2634,7 +2634,7 @@ wxString get_app_release_tag()
 
 wxString get_app_display_name()
 {
-    wxString name = SLIC3R_APP_FULL_NAME;
+    wxString name = wxString(SLIC3R_APP_FULL_NAME) + " Sync";
     const wxString tag = get_app_release_tag();
     if (!tag.empty())
         name += " " + tag;
