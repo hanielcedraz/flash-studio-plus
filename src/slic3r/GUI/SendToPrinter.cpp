@@ -81,6 +81,13 @@ bool MultiSend::send_to_printer(int plate_idx, const com_id_list_t& com_ids, con
         bool valid = false;
         auto data = MultiComMgr::inst()->devData(id, &valid);
         if (valid) {
+            // Dismiss the end-of-print notice, otherwise the printer refuses the new job.
+            // LAN commands run in queue order, so this goes out before the G-code.
+            const std::string status = data.connectMode == COM_CONNECT_WAN ? data.wanDevInfo.status :
+                (data.devDetail ? data.devDetail->status : "");
+            if (m_send_gcode_data.printNow && (status == "completed" || status == "cancel")) {
+                MultiComMgr::inst()->putCommand(id, new ComStateCtrl("setClearPlatform"));
+            }
             if (data.connectMode == COM_CONNECT_WAN) {
                 wan_send_info wanSendInfo;
                 wanSendInfo.comId = id;
@@ -1547,7 +1554,8 @@ void SendToPrinterDialog::update_user_machine_list()
                 if (model_id != FFUtils::getPrinterModelId(mdata.pid)) {
                     continue;
                 }
-                if (!status.empty() && status == "ready") {
+                // "completed"/"cancel": only the end-of-print notice is on screen, no active job
+                if (status == "ready" || status == "completed" || status == "cancel") {
                     auto iter = m_machineListMap.find(dev_id);
                     if (iter == m_machineListMap.end()) {
                         MachineInfo machineInfo = { data.devDetail->lidar, data.devDetail->camera };

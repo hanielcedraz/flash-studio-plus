@@ -3048,7 +3048,8 @@ void Sidebar::show_ams_sync_btn()
     PresetBundle& preset_bundle = *wxGetApp().preset_bundle;
 
     std::string model_id          = preset_bundle.printers.get_edited_preset().get_printer_type(&preset_bundle);
-    bool        is_specific_model = (model_id == FFUtils::getPrinterModelId(C5) || model_id == FFUtils::getPrinterModelId(C5P));
+    bool        is_specific_model = (model_id == FFUtils::getPrinterModelId(C5) || model_id == FFUtils::getPrinterModelId(C5P) ||
+                                     model_id == FFUtils::getPrinterModelId(AD5X));
     ams_btn->Show(is_specific_model);
 }
 
