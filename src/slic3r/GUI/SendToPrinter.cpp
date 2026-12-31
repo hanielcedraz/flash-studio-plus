@@ -81,11 +81,13 @@ bool MultiSend::send_to_printer(int plate_idx, const com_id_list_t& com_ids, con
         bool valid = false;
         auto data = MultiComMgr::inst()->devData(id, &valid);
         if (valid) {
-            // Dismiss the end-of-print notice, otherwise the printer refuses the new job.
-            // LAN commands run in queue order, so this goes out before the G-code.
-            const std::string status = data.connectMode == COM_CONNECT_WAN ? data.wanDevInfo.status :
-                (data.devDetail ? data.devDetail->status : "");
-            if (m_send_gcode_data.printNow && (status == "completed" || status == "cancel")) {
+            // Dismiss the end-of-print notice, otherwise the printer does not start the job.
+            // Sent on every print-now: the cached status can lag behind the printer screen,
+            // and printers with an active job are not offered in the send dialog.
+            if (m_send_gcode_data.printNow) {
+                BOOST_LOG_TRIVIAL(error) << "MultiSend: clear platform before print, lan status: "
+                    << (data.devDetail ? data.devDetail->status : "") << ", wan status: "
+                    << (data.connectMode == COM_CONNECT_WAN ? data.wanDevInfo.status : "");
                 MultiComMgr::inst()->putCommand(id, new ComStateCtrl("setClearPlatform"));
             }
             if (data.connectMode == COM_CONNECT_WAN) {
