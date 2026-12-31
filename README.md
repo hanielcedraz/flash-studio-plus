@@ -22,7 +22,12 @@ No original, a impressora com o aviso de "impressão concluída" na tela não re
 Aparece como **Flash Studio Plus**, para não ser confundido com o oficial.
 
 ## O que foi testado
-Windows, AD5X: envio e impressão com o aviso de fim na tela, pela nuvem. Envio por rede local (LAN), macOS e Linux não foram testados.
+Windows, AD5X:
+
+- sincronização dos filamentos com o botão "Sync List from Device";
+- envio e impressão com o aviso de fim na tela, pela nuvem.
+
+ Envio por rede local (LAN), macOS e Linux não foram testados.
 
 ## Como usar no Windows
 1. Compile (abaixo). O resultado fica em `build\Orca-Flashforge`.
