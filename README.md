@@ -4,6 +4,9 @@ Versão **não oficial** do [Flash Studio / Orca-Flashforge](https://github.com/
 
 *Unofficial fork of Orca-Flashforge 1.7.15 adding AD5X filament sync and printing without dismissing the "print finished" notice first.*
 
+## Download
+Instalador para Windows 64 bits em [Releases](https://github.com/hanielcedraz/flash-studio-plus/releases/latest). Depois de instalar, copie a `FlashNetwork.dll` (passo 2 de "Como usar no Windows") para a pasta de instalação.
+
 ## Funções extras
 
 ### 1. Sincronizar filamentos da AD5X
