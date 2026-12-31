@@ -1526,6 +1526,7 @@ void SendToPrinterDialog::update_user_machine_list()
     m_selectAll->SetValue(false);
     m_machineListMap.clear();
     m_machineInfoMap.clear();
+    m_busyPrinterMsg.clear();
     com_id_list_t idList = MultiComMgr::inst()->getReadyDevList();
     PresetBundle* preset_bundle = wxGetApp().preset_bundle;
     if(preset_bundle == nullptr) {
@@ -1566,6 +1567,18 @@ void SendToPrinterDialog::update_user_machine_list()
                     } else if (COM_CONNECT_LAN == data.connectMode) {
                         iter->second = mdata;
                     }
+                } else if (!status.empty() && status != "offline") {
+                    // shown instead of the "no idle printer" text when nothing is available
+                    const char* state = "est\xC3\xA1 ocupada";
+                    if (status == "printing" || status == "canceling" || status == "heating")
+                        state = "est\xC3\xA1 imprimindo";
+                    else if (status == "pause" || status == "pausing")
+                        state = "est\xC3\xA1 com a impress\xC3\xA3o pausada";
+                    else if (status == "error")
+                        state = "est\xC3\xA1 com um erro";
+                    m_busyPrinterMsg = wxString::FromUTF8("A impressora \"") + mdata.name + wxString::FromUTF8("\" ")
+                        + wxString::FromUTF8(state)
+                        + wxString::FromUTF8(". Aguarde ela ficar livre e clique em Refresh.");
                 }
             } else {
                 BOOST_LOG_TRIVIAL(warning) << "com_id (" << id << "): get com data error";
@@ -1725,7 +1738,7 @@ void SendToPrinterDialog::update_user_printer()
     } else {
             wxString nomachine_text = FFUtils::wrapString(
                 m_noMachineText,
-                wxString::Format(
+                !m_busyPrinterMsg.empty() ? m_busyPrinterMsg : wxString::Format(
                     _L("No \"%s\" idle printer model. Please select the currently connected device model, then reslice and send the print."),
                     selected_printer_model_id),
                 FromDIP(400));
@@ -2284,6 +2297,22 @@ void SendToPrinterDialog::onSendClicked(wxCommandEvent& event)
     if (sendGcodeData.useMatlStation) {
         for (size_t i = 0; i < m_materialMapItems.size(); ++i) {
             sendGcodeData.materialMappings.push_back(m_materialMapItems[i]->getMaterialMapping());
+        }
+    }
+    if (sendGcodeData.printNow) {
+        MessageDialog confirm(this, wxString::FromUTF8("A mesa est\xC3\xA1 vazia e pronta para impress\xC3\xA3o?"),
+            wxString::FromUTF8("Confirmar mesa"), wxYES_NO | wxICON_QUESTION);
+        if (confirm.ShowModal() != wxID_YES) {
+            MessageDialog warning(this,
+                wxString::FromUTF8("Impress\xC3\xA3o cancelada. Limpe a mesa e mande imprimir novamente."),
+                wxString::FromUTF8("Limpe a mesa"), wxOK | wxICON_WARNING);
+            warning.ShowModal();
+            m_is_in_sending_mode = false;
+            if (m_pending_update_machine_list) {
+                update_user_machine_list();
+                m_pending_update_machine_list = false;
+            }
+            return;
         }
     }
     int ret = m_multiSend->send_to_printer(m_print_plate_idx, com_ids, sendGcodeData);

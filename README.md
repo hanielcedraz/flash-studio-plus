@@ -24,11 +24,20 @@ No original, a impressora com o aviso de "impressão concluída" na tela não re
 ### 3. Nome próprio
 Aparece como **Flash Studio Plus**, para não ser confundido com o oficial.
 
+### 4. Avisos ao imprimir
+- Se a impressora estiver ocupada, a janela de envio diz que ela está imprimindo (ou pausada, ou com erro), em vez de "nenhuma impressora livre".
+- Antes de imprimir, o programa pergunta se a mesa está vazia. Respondendo "não", nada é enviado.
+
+### 5. Português do Brasil
+Disponível em Preferências. A tradução do OrcaSlicer passou a ser incluída, e os textos próprios da FlashForge foram traduzidos.
+
 ## O que foi testado
 Windows, AD5X:
 
 - sincronização dos filamentos com o botão "Sync List from Device";
 - envio e impressão com o aviso de fim na tela, pela nuvem.
+
+Os avisos ao imprimir (item 4) ainda não foram testados com a impressora.
 
  Envio por rede local (LAN), macOS e Linux não foram testados.
 

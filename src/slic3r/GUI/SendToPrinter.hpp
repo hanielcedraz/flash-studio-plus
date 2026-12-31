@@ -226,6 +226,7 @@ private:
     bool								m_is_in_sending_mode{ false };
     bool                                m_pending_update_machine_list{ false };
     bool                                m_pending_setup_print_config{ false };
+    wxString                            m_busyPrinterMsg;
     bool								m_is_rename_mode{ false };
     bool								enable_prepare_mode{ true };
     bool								m_need_adaptation_screen{ false };
