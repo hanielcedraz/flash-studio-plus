@@ -1,3 +1,45 @@
+# Flash Studio Sync
+
+Versão **não oficial** do [Flash Studio / Orca-Flashforge](https://github.com/FlashForge/Orca-Flashforge) 1.7.15, com funções extras para a **FlashForge AD5X**. Sem vínculo com a FlashForge. Use por sua conta e risco.
+
+*Unofficial fork of Orca-Flashforge 1.7.15 adding AD5X filament sync and printing without dismissing the "print finished" notice first.*
+
+## Funções extras
+
+### 1. Sincronizar filamentos da AD5X
+O botão **"Sync List from Device"**, que no original aparece só nas Creator 5 e Creator 5 Pro, agora aparece também com o perfil da **AD5X**. Um clique traz para o fatiador os filamentos configurados na impressora.
+
+### 2. Imprimir sem limpar o aviso de fim de impressão
+No original, a impressora com o aviso de "impressão concluída" na tela não recebe um novo trabalho até você apertar OK nela ou clicar em *clean* no programa. Aqui:
+
+- a impressora continua na lista de envio quando está como concluída ou cancelada;
+- ao enviar com a opção de imprimir imediatamente, o programa manda o "clean" antes do arquivo;
+- impressoras com impressão em andamento continuam fora da lista.
+
+> **Atenção:** o programa não tem como saber se a peça anterior foi retirada. **Esvazie a mesa antes de enviar**, senão o bico pode bater nela e causar danos.
+
+### 3. Nome próprio
+Aparece como **Flash Studio Sync**, para não ser confundido com o oficial.
+
+## O que foi testado
+Windows, AD5X: envio e impressão com o aviso de fim na tela, pela nuvem. Envio por rede local (LAN), macOS e Linux não foram testados.
+
+## Como usar no Windows
+1. Compile (abaixo). O resultado fica em `build\Orca-Flashforge`.
+2. Coloque na mesma pasta do executável a `FlashNetwork.dll` do instalador oficial **1.7.15**. Ela é fechada, da FlashForge, e não está neste repositório. Para extrair sem instalar: `instalador.exe /extract:"C:\pasta"`. A DLL de outra versão (testado com a 1.7.19) faz o programa travar ao enviar pela nuvem.
+3. Para não misturar as configurações com as do programa oficial, crie uma pasta vazia `data_dir` ao lado do executável.
+
+Não aceite atualizações oferecidas pelo programa: a versão oficial não tem estas funções.
+
+## Compilação
+Na branch `sync-ad5x`, com Visual Studio 2022, CMake, Git e Strawberry Perl, rode `build_release_vs.bat`. Se faltar memória no cabeçalho pré-compilado (erros C3859/C1076), reduza o paralelismo:
+
+```
+cmake --build . --config Release --target ALL_BUILD -- -m:1 -p:CL_MPCount=4
+```
+
+---
+
 # Orca-Flashforge
 Orca-Flashforge is an open source slicer for FDM printers.
 
