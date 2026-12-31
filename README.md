@@ -1,4 +1,4 @@
-# Flash Studio Sync
+# Flash Studio Plus
 
 Versão **não oficial** do [Flash Studio / Orca-Flashforge](https://github.com/FlashForge/Orca-Flashforge) 1.7.15, com funções extras para a **FlashForge AD5X**. Sem vínculo com a FlashForge. Use por sua conta e risco.
 
@@ -19,7 +19,7 @@ No original, a impressora com o aviso de "impressão concluída" na tela não re
 > **Atenção:** o programa não tem como saber se a peça anterior foi retirada. **Esvazie a mesa antes de enviar**, senão o bico pode bater nela e causar danos.
 
 ### 3. Nome próprio
-Aparece como **Flash Studio Sync**, para não ser confundido com o oficial.
+Aparece como **Flash Studio Plus**, para não ser confundido com o oficial.
 
 ## O que foi testado
 Windows, AD5X: envio e impressão com o aviso de fim na tela, pela nuvem. Envio por rede local (LAN), macOS e Linux não foram testados.
@@ -32,7 +32,7 @@ Windows, AD5X: envio e impressão com o aviso de fim na tela, pela nuvem. Envio 
 Não aceite atualizações oferecidas pelo programa: a versão oficial não tem estas funções.
 
 ## Compilação
-Na branch `sync-ad5x`, com Visual Studio 2022, CMake, Git e Strawberry Perl, rode `build_release_vs.bat`. Se faltar memória no cabeçalho pré-compilado (erros C3859/C1076), reduza o paralelismo:
+Na branch `plus-ad5x`, com Visual Studio 2022, CMake, Git e Strawberry Perl, rode `build_release_vs.bat`. Se faltar memória no cabeçalho pré-compilado (erros C3859/C1076), reduza o paralelismo:
 
 ```
 cmake --build . --config Release --target ALL_BUILD -- -m:1 -p:CL_MPCount=4

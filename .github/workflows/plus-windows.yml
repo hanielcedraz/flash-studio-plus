@@ -1,7 +1,7 @@
-name: Sync Windows
+name: Plus Windows
 on:
   push:
-    branches: [sync-ad5x]
+    branches: [plus-ad5x]
   workflow_dispatch:
 jobs:
   windows:
